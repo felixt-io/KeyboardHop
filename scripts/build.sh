@@ -6,12 +6,15 @@ VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" Resource
 APP="dist/KeyboardHop.app"
 rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
+# Keep build files out of the project: compiling inside synced folders (e.g. Google Drive) can stall.
+BUILD="${KEYBOARDHOP_BUILD_DIR:-$HOME/Library/Caches/KeyboardHop-build}"
+
 # Per-arch builds + lipo (works with Command Line Tools only, no full Xcode needed)
-swift build -c release --triple arm64-apple-macosx13.0
-swift build -c release --triple x86_64-apple-macosx13.0
+swift build -c release --scratch-path "$BUILD" --triple arm64-apple-macosx13.0
+swift build -c release --scratch-path "$BUILD" --triple x86_64-apple-macosx13.0
 lipo -create \
-  .build/arm64-apple-macosx/release/KeyboardHop \
-  .build/x86_64-apple-macosx/release/KeyboardHop \
+  "$BUILD/arm64-apple-macosx/release/KeyboardHop" \
+  "$BUILD/x86_64-apple-macosx/release/KeyboardHop" \
   -output "$APP/Contents/MacOS/KeyboardHop"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns" || true

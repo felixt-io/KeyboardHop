@@ -35,6 +35,8 @@ struct MenuView: View {
             Divider()
 
             Toggle("Pause auto-connect", isOn: $hop.paused)
+            Toggle("Auto-connect only on power", isOn: Binding(get: { hop.powerOnly },
+                                                               set: { hop.setPowerOnly($0) }))
             Toggle("Launch at login", isOn: Binding(get: { hop.launchAtLogin },
                                                     set: { hop.setLaunchAtLogin($0) }))
             Toggle("Show Dock icon", isOn: Binding(get: { hop.showDockIcon },

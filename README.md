@@ -43,11 +43,12 @@ In my experience, macOS has no setting that says "actively grab this specific de
 ## Features
 
 - Pick any paired Bluetooth device from a list, with a per-device on/off switch
-- Reconnects on disconnect, on wake from sleep, and every half second while idle
+- Checks every half second, and also reconnects on disconnect and on wake from sleep
+- Auto-connect only on power (on by default). Switch it off to also auto-connect on battery while the display is on
 - Menu bar status icon, plus a Dock icon (on by default, can be switched off) so the app is always easy to find
 - Launch at login (on by default, can be switched off)
 - Pause switch, a "Connect now" button, and a "Report a bug" button that opens a prefilled GitHub issue
-- Low power use: no polling while the Mac is asleep
+- Battery friendly: no automatic attempts while the Mac is asleep, and none on battery by default
 
 ## Install
 
@@ -71,6 +72,8 @@ Output goes to `dist/`.
 - The device must already be paired with your Mac in System Settings > Bluetooth.
 - KeyboardHop cannot force a device that is actively connected to another computer over Bluetooth to switch.
 - Requires macOS 13 or later.
+- By default nothing is connected automatically on battery. Use "Connect now", plug in power, or switch off "Auto-connect only on power".
+- Versions before 0.1.2 can drain the battery when a chosen device is unreachable. Please update.
 - On first launch the app adds itself to your login items so it keeps working after a restart. Turn this off with the "Launch at login" switch.
 - If you use another tool that also reconnects devices (a script, Logi Options+ reconnect features), run only one to avoid conflicts.
 
